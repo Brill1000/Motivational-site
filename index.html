@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Motivational Quotes & Stories</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            justify-content: center;
+        }
+
+        .tab-button {
+            padding: 12px 30px;
+            font-size: 1em;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            background: white;
+            color: #667eea;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .tab-button.active {
+            background: #667eea;
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .tab-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .content-box {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .quote-text {
+            font-size: 1.8em;
+            color: #667eea;
+            margin-bottom: 20px;
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        .quote-author {
+            font-size: 1.1em;
+            color: #764ba2;
+            margin-bottom: 30px;
+        }
+
+        .story-text {
+            font-size: 1.1em;
+            color: #333;
+            line-height: 1.8;
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .story-title {
+            font-size: 1.8em;
+            color: #667eea;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            font-size: 1em;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            background: #667eea;
+            color: white;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #667eea;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+            color: #764ba2;
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            .quote-text {
+                font-size: 1.4em;
+            }
+
+            .content-box {
+                padding: 25px;
+                min-height: 250px;
+            }
+
+            .tabs {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>✨ Motivational Hub ✨</h1>
+            <p class="subtitle">Daily Inspiration for Your Journey</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-button active" onclick="switchTab('quotes')">Quotes</button>
+            <button class="tab-button" onclick="switchTab('stories')">Stories</button>
+        </div>
+
+        <!-- Quotes Tab -->
+        <div id="quotes" class="tab-content active">
+            <div class="content-box">
+                <div class="quote-text" id="quoteText">"The only way to do great work is to love what you do."</div>
+                <div class="quote-author" id="quoteAuthor">— Steve Jobs</div>
+                <div class="button-group">
+                    <button class="btn" onclick="getRandomQuote()">New Quote</button>
+                    <button class="btn btn-secondary" onclick="shareQuote()">Share</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stories Tab -->
+        <div id="stories" class="tab-content">
+            <div class="content-box">
+                <div class="story-title" id="storyTitle">The Power of Persistence</div>
+                <div class="story-text" id="storyText">
+                    Every great achievement starts with a single step and the courage to continue when things get tough. 
+                    Remember, success is not a destination but a journey of continuous growth and learning.
+                </div>
+                <div class="button-group">
+                    <button class="btn" onclick="getRandomStory()">New Story</button>
+                    <button class="btn btn-secondary" onclick="shareStory()">Share</button>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2024 Motivational Hub | Stay Inspired, Stay Strong</p>
+        </footer>
+    </div>
+
+    <script>
+        // Quotes Database
+        const quotes = [
+            {
+                text: "The only way to do great work is to love what you do.",
+                author: "Steve Jobs"
+            },
+            {
+                text: "Believe you can and you're halfway there.",
+                author: "Theodore Roosevelt"
+            },
+            {
+                text: "It does not matter how slowly you go as long as you do not stop.",
+                author: "Confucius"
+            },
+            {
+                text: "Success is not final, failure is not fatal: it is the courage to continue that counts.",
+                author: "Winston Churchill"
+            },
+            {
+                text: "The future belongs to those who believe in the beauty of their dreams.",
+                author: "Eleanor Roosevelt"
+            },
+            {
+                text: "It is during our darkest moments that we must focus to see the light.",
+                author: "Aristotle"
+            },
+            {
+                text: "The only impossible journey is the one you never begin.",
+                author: "Tony Robbins"
+            },
+            {
+                text: "Don't watch the clock; do what it does. Keep going.",
+                author: "Sam Levenson"
+            }
+        ];
+
+        // Stories Database
+        const stories = [
+            {
+                title: "The Power of Persistence",
+                text: "Every great achievement starts with a single step and the courage to continue when things get tough. Remember, success is not a destination but a journey of continuous growth and learning. Keep pushing forward, even when the path seems unclear."
+            },
+            {
+                title: "From Failure to Success",
+                text: "Failure is not the opposite of success; it's a stepping stone toward it. Many of the world's most successful people have faced numerous setbacks. What made them different was their refusal to give up. Learn from your mistakes, adapt, and try again with renewed determination."
+            },
+            {
+                title: "The Importance of Self-Belief",
+                text: "Your belief in yourself is the first key to unlocking your potential. When you truly believe in your abilities and your vision, others will start to believe in you too. Start today by affirming your worth and your capabilities. You are capable of achieving great things."
+            },
+            {
+                title: "Small Steps Lead to Big Dreams",
+                text: "You don't need to see the entire staircase to take the first step. Break your big goals into smaller, manageable tasks. Celebrate each small victory along the way. These incremental steps compound over time and eventually lead to extraordinary achievements."
+            },
+            {
+                title: "Embrace Your Unique Journey",
+                text: "Stop comparing your Chapter 1 to someone else's Chapter 20. Your journey is uniquely yours, with its own timeline and milestones. Focus on your own progress and growth. What matters most is that you are becoming the best version of yourself."
+            },
+            {
+                title: "The Strength Within You",
+                text: "You are stronger than you think. Life will test you, but these tests are meant to strengthen your character, not break your spirit. When you face challenges, remember that you have overcome difficulties before. You have the strength within you to overcome this too."
+            }
+        ];
+
+        // Tab Switching
+        function switchTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Remove active class from all buttons
+            document.querySelectorAll('.tab-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+
+        // Get Random Quote
+        function getRandomQuote() {
+            const randomIndex = Math.floor(Math.random() * quotes.length);
+            const quote = quotes[randomIndex];
+            document.getElementById('quoteText').textContent = `"${quote.text}"`;
+            document.getElementById('quoteAuthor').textContent = `— ${quote.author}`;
+        }
+
+        // Get Random Story
+        function getRandomStory() {
+            const randomIndex = Math.floor(Math.random() * stories.length);
+            const story = stories[randomIndex];
+            document.getElementById('storyTitle').textContent = story.title;
+            document.getElementById('storyText').textContent = story.text;
+        }
+
+        // Share Quote
+        function shareQuote() {
+            const text = document.getElementById('quoteText').textContent;
+            const author = document.getElementById('quoteAuthor').textContent;
+            const shareText = `${text} ${author}`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Motivational Quote',
+                    text: shareText
+                });
+            } else {
+                alert('Quote: ' + shareText);
+            }
+        }
+
+        // Share Story
+        function shareStory() {
+            const title = document.getElementById('storyTitle').textContent;
+            const text = document.getElementById('storyText').textContent;
+            const shareText = `${title}\n\n${text}`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Motivational Story',
+                    text: shareText
+                });
+            } else {
+                alert('Story: ' + shareText);
+            }
+        }
+    </script>
+</body>
+</html>
